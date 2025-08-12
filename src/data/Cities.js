@@ -1,7 +1,18 @@
 export const cities = [
   { name: "Mumbai", lat: 19.076, lon: 72.8777 },
   { name: "London", lat: 51.5072, lon: -0.1276 },
+  { name: "Delhi", lat: 28.6448, lon: 77.2167 },
   { name: "Tokyo", lat: 35.6762, lon: 139.6503 },
+  { name: "Bengaluru", lat: 12.9724, lon: 77.5806 },
   { name: "New York", lat: 40.7128, lon: -74.006 },
+  { name: "Chennai", lat: 13.0827, lon: 80.2707 },
   { name: "Sydney", lat: -33.8688, lon: 151.2093 },
+  { name: "Hyderabad", lat: 17.385, lon: 78.4867 },
+  { name: "Berlin", lat: 52.52, lon: 13.405 },
+  { name: "Ahmedabad", lat: 23.0225, lon: 72.5714 },
+  { name: "Paris", lat: 48.8566, lon: 2.3522 },
+  { name: "Pune", lat: 18.5204, lon: 73.8567 },
+  { name: "Surat", lat: 21.1702, lon: 72.8311 },
+  { name: "Jaipur", lat: 26.9124, lon: 75.7873 },
+  { name: "Lucknow", lat: 26.8467, lon: 80.9462 },
 ];
