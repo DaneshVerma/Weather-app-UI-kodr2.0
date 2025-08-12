@@ -13,7 +13,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // 🔹 On first load: fetch all default cities
+  // fetch all default cities
   useEffect(() => {
     fetchInitialCities();
   }, []);
@@ -31,7 +31,7 @@ export default function App() {
           return {
             city: city.name,
             temperatureC: cw.temperature,
-            temperatureF:(cw.temperature * 9) / 5 + 32,
+            temperatureF: (cw.temperature * 9) / 5 + 32,
             condition: weatherCodeToText(cw.weathercode),
             icon: codeToIcon(cw.weathercode),
             wind: `${cw.windspeed} km/h`,
@@ -53,7 +53,9 @@ export default function App() {
     setLoading(true);
     setError("");
     try {
-      const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}`;
+      const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
+        cityName
+      )}`;
       const geoRes = await fetch(geoUrl);
       const geoData = await geoRes.json();
       if (geoData.results?.length) {
@@ -78,33 +80,41 @@ export default function App() {
       setError("Error fetching city!");
     }
     setLoading(false);
+    setSearch("");
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-blue-200 via-blue-50 to-pink-100 p-6">
-      <div className="max-w-4xl flex flex-col items-center mx-auto space-y-6">
-        <SearchBar value={search} onChange={setSearch} onSearch={handleSearch} />
+    <div className='min-h-screen bg-gradient-to-tr from-blue-200 via-blue-50 to-pink-100 p-6'>
+      <div className='max-w-4xl flex flex-col items-center mx-auto space-y-6'>
+        <SearchBar
+          value={search}
+          onChange={setSearch}
+          onSearch={handleSearch}
+        />
         <UnitToggle unit={unit} setUnit={setUnit} />
 
-        {loading && <div className="text-center">Loading...</div>}
-        {error && <div className="text-red-500">{error}</div>}
+        {loading && <div className='text-center'>Searching...</div>}
+        {error && <div className='text-red-500'>{error}</div>}
 
-        {loading?<div className="bg-white rounded-2xl w-[400px] border border-gray-200 shadow-lg p-8 flex flex-col items-center">
-      
-    </div>:           mainCityWeather && !loading && (
-          <WeatherMainCard cityData={mainCityWeather} unit={unit} />
-        )
-  }
-        
+        {loading ? (
+          <div className='bg-white rounded-2xl w-[400px] border border-gray-200 shadow-lg p-8 flex flex-col items-center'></div>
+        ) : (
+          mainCityWeather &&
+          !loading && <WeatherMainCard cityData={mainCityWeather} unit={unit} />
+        )}
 
         {/* Other Cities */}
         {otherCitiesWeather.length > 0 && (
-          <div className="mt-8 w-full overflow-x-auto flex gap-4 pb-2">
+          <div className='mt-8 w-full overflow-x-auto flex gap-4 pb-2'>
             {otherCitiesWeather.map((c) => (
               <WeatherCityCard
                 key={c.city}
                 city={c.city}
-                temp={unit === "C" ? Math.trunc(c.temperatureC)  : Math.trunc(c.temperatureF)}
+                temp={
+                  unit === "C"
+                    ? Math.trunc(c.temperatureC)
+                    : Math.trunc(c.temperatureF)
+                }
                 condition={c.condition}
                 icon={c.icon}
                 unit={unit}
@@ -113,7 +123,11 @@ export default function App() {
           </div>
         )}
       </div>
+      <footer>
+        <p className='text-center text-gray-500 font-semibold'>
+          &copy; [<i>Danesh</i>]
+        </p>
+      </footer>
     </div>
   );
 }
-

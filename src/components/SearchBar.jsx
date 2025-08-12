@@ -11,7 +11,7 @@ export default function SearchBar({ value, onChange, onSearch }) {
           className="flex-1 bg-transparent focus:outline-none"
           placeholder="Search city..."
         />
-        <button type="submit" className="ml-2 text-blue-600 font-bold">Search</button>
+        <button type="submit" className="ml-2 cursor-pointer text-blue-600 font-bold">Search</button>
       </form>
     );
   }
