@@ -1,0 +1,7 @@
+export const cities = [
+  { name: "Mumbai", lat: 19.076, lon: 72.8777 },
+  { name: "London", lat: 51.5072, lon: -0.1276 },
+  { name: "Tokyo", lat: 35.6762, lon: 139.6503 },
+  { name: "New York", lat: 40.7128, lon: -74.006 },
+  { name: "Sydney", lat: -33.8688, lon: 151.2093 },
+];
